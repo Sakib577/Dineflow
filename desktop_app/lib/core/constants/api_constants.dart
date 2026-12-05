@@ -1,12 +1,12 @@
 class ApiConstants {
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://localhost:4000/api',
+    defaultValue: 'https://dineflow-i16d.onrender.com/api',
   );
 
   static const String socketUrl = String.fromEnvironment(
     'SOCKET_URL',
-    defaultValue: 'http://localhost:4000/realtime',
+    defaultValue: 'https://dineflow-i16d.onrender.com/realtime',
   );
 
   // Socket.io Events

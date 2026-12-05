@@ -48,14 +48,16 @@ Dineflow/
 3. ENVIRONMENT VARIABLES & RUN DEFAULTS
 --------------------------------------------------------------------------------
 Backend (`backend/.env`):
-  PORT=4000, DATABASE_URL (Neon PostgreSQL), JWT_SECRET, JWT_REFRESH_SECRET, FRONTEND_URL="http://localhost:3000"
-Web (`web/.env.local`):
-  NEXT_PUBLIC_API_URL=http://localhost:4000/api, NEXT_PUBLIC_SOCKET_URL=http://localhost:4000/realtime
+  PORT=4000, DATABASE_URL (Neon PostgreSQL), JWT_SECRET, JWT_REFRESH_SECRET, FRONTEND_URL="https://dineflow-bay-psi.vercel.app"
+  Live Render URL: https://dineflow-i16d.onrender.com/api (Swagger: /api/docs)
+Web (`web/.env.local` & Vercel):
+  Live Vercel URL: https://dineflow-bay-psi.vercel.app
+  NEXT_PUBLIC_API_URL=https://dineflow-i16d.onrender.com/api, NEXT_PUBLIC_SOCKET_URL=https://dineflow-i16d.onrender.com/realtime
 Desktop (`desktop_app/`):
-  Default API_BASE_URL=http://localhost:4000/api, SOCKET_URL=http://localhost:4000/realtime
+  Default API_BASE_URL=https://dineflow-i16d.onrender.com/api, SOCKET_URL=https://dineflow-i16d.onrender.com/realtime
 Mobile (`mobile_app/`):
-  Default API_BASE_URL=http://10.0.2.2:4000/api, SOCKET_URL=http://10.0.2.2:4000/realtime
-  (On physical phone via LAN: `--dart-define=API_BASE_URL=http://<PC_LAN_IP>:4000/api --dart-define=SOCKET_URL=http://<PC_LAN_IP>:4000/realtime`)
+  Default API_BASE_URL=https://dineflow-i16d.onrender.com/api, SOCKET_URL=https://dineflow-i16d.onrender.com/realtime
+  Release APK: mobile_app/build/app/outputs/flutter-apk/app-release.apk
 
 --------------------------------------------------------------------------------
 4. SEED CREDENTIALS

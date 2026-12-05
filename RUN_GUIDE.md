@@ -35,16 +35,12 @@ npm run start:dev
 
 ---
 
-## 2. Web Platform (`web/`) — [READY]
+## 2. Web Platform (`web/`) — [LIVE ON VERCEL]
 
-```bash
-cd web
-npm run dev
-```
-- **Landing & Pricing:** `http://localhost:3000`
-- **Public QR Menu Demo:** `http://localhost:3000/spice-crust/menu`
-- **Owner Dashboard:** `http://localhost:3000/dashboard`
-- **Super Admin Portal:** `http://localhost:3000/admin`
+- **Live Landing:** `https://dineflow-bay-psi.vercel.app`
+- **Public QR Menu Demo:** `https://dineflow-bay-psi.vercel.app/spice-crust/menu`
+- **Login:** `https://dineflow-bay-psi.vercel.app/login`
+- **Local dev:** `cd web && npm run dev`
 
 ---
 
@@ -55,6 +51,7 @@ cd desktop_app
 flutter pub get
 flutter run -d linux   # or -d windows
 ```
+- Connects by default to live Render server (`https://dineflow-i16d.onrender.com/api`). Override for local backend with `--dart-define=API_BASE_URL=http://localhost:4000/api --dart-define=SOCKET_URL=http://localhost:4000/realtime`.
 - Log in as `cashier@spicecrust.com` (POS), `chef@spicecrust.com` (KDS), or `owner@spicecrust.com` (POS + KDS switcher) with password `Demo@123`.
 
 ---
@@ -66,9 +63,6 @@ cd mobile_app
 flutter pub get
 flutter run
 ```
-- On Android Emulator, it connects automatically to `http://10.0.2.2:4000/api`.
-- On a physical phone over Wi-Fi, pass your PC's LAN IP:
-  ```bash
-  flutter run --dart-define=API_BASE_URL=http://<YOUR_PC_IP>:4000/api --dart-define=SOCKET_URL=http://<YOUR_PC_IP>:4000/realtime
-  ```
+- Connects by default to live Render server (`https://dineflow-i16d.onrender.com/api`).
+- Release APK path: `mobile_app/build/app/outputs/flutter-apk/app-release.apk` (built via `flutter build apk --release`).
 - Log in as `waiter@spicecrust.com` or `rider@spicecrust.com` with password `Demo@123`.
