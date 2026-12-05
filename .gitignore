@@ -1,0 +1,22 @@
+# AI Agent & Skills
+.agents/
+.agent/
+_agents/
+_agent/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
