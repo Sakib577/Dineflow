@@ -447,11 +447,12 @@ class _PosTerminalScreenState extends ConsumerState<PosTerminalScreen> {
                                     maxCrossAxisExtent: 230,
                                     mainAxisSpacing: 10,
                                     crossAxisSpacing: 10,
-                                    childAspectRatio: 1.25,
+                                    childAspectRatio: 0.95,
                                   ),
                                   itemBuilder: (_, idx) {
                                     final item = visibleItems[idx];
                                     return Card(
+                                      clipBehavior: Clip.antiAlias,
                                       child: InkWell(
                                         borderRadius:
                                             BorderRadius.circular(12),
@@ -459,84 +460,117 @@ class _PosTerminalScreenState extends ConsumerState<PosTerminalScreen> {
                                             ? () =>
                                                 _onTapMenuItem(item, currency)
                                             : null,
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(12),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        child: Text(
-                                                          item.name,
-                                                          maxLines: 2,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                          style:
-                                                              const TextStyle(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            SizedBox(
+                                              height: 92,
+                                              width: double.infinity,
+                                              child: item.imageUrl != null &&
+                                                      item.imageUrl!.isNotEmpty
+                                                  ? Image.network(
+                                                      item.imageUrl!,
+                                                      fit: BoxFit.cover,
+                                                      errorBuilder:
+                                                          (_, _, _) =>
+                                                              _fallbackDishArt(),
+                                                    )
+                                                  : _fallbackDishArt(),
+                                            ),
+                                            Expanded(
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(10),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Row(
+                                                          children: [
+                                                            Expanded(
+                                                              child: Text(
+                                                                item.name,
+                                                                maxLines: 2,
+                                                                overflow:
+                                                                    TextOverflow
+                                                                        .ellipsis,
+                                                                style:
+                                                                    const TextStyle(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w700,
+                                                                  fontSize: 13,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            if (item.isVeg)
+                                                              const Icon(
+                                                                Icons.eco,
+                                                                size: 14,
+                                                                color: AppColors
+                                                                    .emerald,
+                                                              ),
+                                                          ],
+                                                        ),
+                                                        const SizedBox(
+                                                            height: 3),
+                                                        Text(
+                                                          item.isAvailable
+                                                              ? '${item.prepTimeMins}m prep'
+                                                              : 'SOLD OUT',
+                                                          style: TextStyle(
+                                                            fontSize: 11,
+                                                            color: item
+                                                                    .isAvailable
+                                                                ? AppColors
+                                                                    .darkMuted
+                                                                : AppColors
+                                                                    .crimson,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          '$currency${item.price.toStringAsFixed(2)}',
+                                                          style: AppTheme
+                                                              .tabularMono
+                                                              .copyWith(
                                                             fontWeight:
                                                                 FontWeight.w700,
                                                             fontSize: 13.5,
                                                           ),
                                                         ),
-                                                      ),
-                                                      if (item.isVeg)
-                                                        const Icon(
-                                                          Icons.eco,
-                                                          size: 14,
-                                                          color:
-                                                              AppColors.emerald,
-                                                        ),
-                                                    ],
-                                                  ),
-                                                  const SizedBox(height: 4),
-                                                  Text(
-                                                    item.isAvailable
-                                                        ? '${item.prepTimeMins}m prep'
-                                                        : 'SOLD OUT',
-                                                    style: TextStyle(
-                                                      fontSize: 11,
-                                                      color: item.isAvailable
-                                                          ? AppColors.darkMuted
-                                                          : AppColors.crimson,
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                        if (item.variants
+                                                                .isNotEmpty ||
+                                                            item.addons
+                                                                .isNotEmpty)
+                                                          const Icon(
+                                                            Icons.tune,
+                                                            size: 15,
+                                                          ),
+                                                      ],
                                                     ),
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
                                               ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    '$currency${item.price.toStringAsFixed(2)}',
-                                                    style: AppTheme.tabularMono
-                                                        .copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                      fontSize: 14,
-                                                    ),
-                                                  ),
-                                                  if (item.variants
-                                                          .isNotEmpty ||
-                                                      item.addons.isNotEmpty)
-                                                    const Icon(
-                                                      Icons.tune,
-                                                      size: 15,
-                                                    ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     );
@@ -867,6 +901,18 @@ class _PosTerminalScreenState extends ConsumerState<PosTerminalScreen> {
           ),
           Text('$currency${amount.toStringAsFixed(2)}', style: style),
         ],
+      ),
+    );
+  }
+
+  Widget _fallbackDishArt() {
+    return Container(
+      color: AppColors.darkSurface,
+      alignment: Alignment.center,
+      child: const Icon(
+        Icons.restaurant,
+        color: AppColors.darkMuted,
+        size: 26,
       ),
     );
   }

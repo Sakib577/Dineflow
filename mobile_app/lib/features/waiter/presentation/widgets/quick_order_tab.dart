@@ -177,6 +177,37 @@ class _QuickOrderTabState extends ConsumerState<QuickOrderTab> {
                           horizontal: 14,
                           vertical: 6,
                         ),
+                        leading: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: SizedBox(
+                            width: 56,
+                            height: 56,
+                            child: item.imageUrl != null &&
+                                    item.imageUrl!.isNotEmpty
+                                ? Image.network(
+                                    item.imageUrl!,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (_, _, _) => Container(
+                                      color: AppColors.darkSurface,
+                                      alignment: Alignment.center,
+                                      child: const Icon(
+                                        Icons.restaurant,
+                                        size: 20,
+                                        color: AppColors.darkMuted,
+                                      ),
+                                    ),
+                                  )
+                                : Container(
+                                    color: AppColors.darkSurface,
+                                    alignment: Alignment.center,
+                                    child: const Icon(
+                                      Icons.restaurant,
+                                      size: 20,
+                                      color: AppColors.darkMuted,
+                                    ),
+                                  ),
+                          ),
+                        ),
                         onTap: item.isAvailable
                             ? () => _onTapDish(item, currency)
                             : null,

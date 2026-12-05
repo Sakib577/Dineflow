@@ -10,6 +10,7 @@ import {
   Search,
   ShoppingBag,
   Trash2,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { ModalDialog } from '@/components/ui/ModalDialog';
 import {
@@ -450,25 +451,43 @@ function PublicMenuContent() {
                       onClick={() => openItemModal(item)}
                       className="flex flex-col justify-between rounded-xl border border-hairline bg-card p-4 text-left transition-colors hover:border-accent/60 disabled:cursor-not-allowed disabled:opacity-55"
                     >
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-display text-base font-semibold text-ink">
-                            {item.name}
-                          </h3>
-                          {item.isVeg ? (
-                            <span
-                              title="Vegetarian"
-                              className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-success/40 text-success"
-                            >
-                              <Leaf className="h-3 w-3" />
-                            </span>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-display text-base font-semibold text-ink">
+                              {item.name}
+                            </h3>
+                            {item.isVeg ? (
+                              <span
+                                title="Vegetarian"
+                                className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-success/40 text-success"
+                              >
+                                <Leaf className="h-3 w-3" />
+                              </span>
+                            ) : null}
+                          </div>
+                          {item.description ? (
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
+                              {item.description}
+                            </p>
                           ) : null}
                         </div>
-                        {item.description ? (
-                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
-                            {item.description}
-                          </p>
-                        ) : null}
+
+                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-hairline bg-surface">
+                          {item.imageUrl ? (
+                            <img
+                              src={item.imageUrl}
+                              alt={item.name}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center text-muted/50">
+                              <UtensilsCrossed className="h-6 w-6" />
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       <div className="mt-4 flex items-center justify-between border-t border-hairline pt-2.5">
@@ -527,6 +546,15 @@ function PublicMenuContent() {
       >
         {selectedItem ? (
           <div className="space-y-5">
+            {selectedItem.imageUrl ? (
+              <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-hairline bg-surface">
+                <img
+                  src={selectedItem.imageUrl}
+                  alt={selectedItem.name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ) : null}
             {Array.isArray(selectedItem.variants) &&
             selectedItem.variants.length > 0 ? (
               <div>

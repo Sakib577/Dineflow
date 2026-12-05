@@ -20,3 +20,7 @@
 - **Auth & Role Routing:** Routes `WAITER` to Waiter Workspace, `RIDER` to Rider Workspace, and provides `OWNER`/`MANAGER` a workspace switch action.
 - **Waiter Workspace (3 Bottom Tabs):** Color-coded Floor & Tables grid (with `ActiveTableOrderSheet`), Quick Order Menu with variant/addon bottom sheet and sticky Fire-to-Kitchen bar, and Real-Time Ready-to-Serve alerts with haptic vibration + one-tap `MARK SERVED`.
 - **Rider Workspace (2 Bottom Tabs):** Active Deliveries & Claimable Ready Orders, one-tap `tel:` dialer & Google Maps directions (`url_launcher`), custom 4-digit OTP numeric keypad bottom sheet (`POST /operations/orders/:id/verify-delivery`), and Daily Cash Collected (COD) summary.
+
+## Dish Photography Enhancement (All Platforms)
+- Populated `imageUrl` across all 15 seeded dishes in `backend/prisma/seed.ts` (and synced live Neon DB via `npx prisma db seed`).
+- Rendered dish thumbnails, banners, and image URL management across Web (`/[slug]/menu`, `/dashboard/menu`), Desktop POS (`pos_terminal_screen.dart`), and Mobile Waiter (`quick_order_tab.dart`, `item_customize_sheet.dart`).

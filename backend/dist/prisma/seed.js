@@ -157,6 +157,23 @@ async function main() {
         const beverages = await prisma.category.create({
             data: { restaurantId: restaurant.id, name: 'Beverages', sortOrder: 4 },
         });
+        const dishImageUrls = {
+            'Truffle Garlic Knots': 'https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=800&q=80',
+            'Smoked Paprika Chicken Wings': 'https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=800&q=80',
+            'Crispy Calamari Rings': 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+            'Burrata & Heirloom Tomato': 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80',
+            'Margherita Classica': 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+            'Pepperoni Diavola': 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80',
+            'Smoked Chicken & Pesto': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+            'Wild Mushroom & Truffle': 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+            'Herb-Crusted Grilled Chicken': 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80',
+            'Chargrilled Ribeye Steak': 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
+            'Pan-Seared Atlantic Salmon': 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+            'Spiced Lamb Shank': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            'Mint & Green Apple Cooler': 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80',
+            'Iced Caramel Espresso': 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+            'Classic Sparkling Lemonade': 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+        };
         const items = [
             {
                 categoryId: starters.id,
@@ -332,10 +349,38 @@ async function main() {
             await prisma.menuItem.create({
                 data: {
                     restaurantId: restaurant.id,
+                    imageUrl: dishImageUrls[item.name],
                     ...item,
                 },
             });
         }
+    }
+    const backfillImageUrls = {
+        'Truffle Garlic Knots': 'https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=800&q=80',
+        'Smoked Paprika Chicken Wings': 'https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=800&q=80',
+        'Crispy Calamari Rings': 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+        'Burrata & Heirloom Tomato': 'https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=800&q=80',
+        'Margherita Classica': 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+        'Pepperoni Diavola': 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80',
+        'Smoked Chicken & Pesto': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+        'Wild Mushroom & Truffle': 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+        'Herb-Crusted Grilled Chicken': 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80',
+        'Chargrilled Ribeye Steak': 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
+        'Pan-Seared Atlantic Salmon': 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80',
+        'Spiced Lamb Shank': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        'Mint & Green Apple Cooler': 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80',
+        'Iced Caramel Espresso': 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+        'Classic Sparkling Lemonade': 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+    };
+    for (const [dishName, imageUrl] of Object.entries(backfillImageUrls)) {
+        await prisma.menuItem.updateMany({
+            where: {
+                restaurantId: restaurant.id,
+                name: dishName,
+                OR: [{ imageUrl: null }, { imageUrl: '' }],
+            },
+            data: { imageUrl },
+        });
     }
     console.log(`Seed completed: Plans (${starterPlan.name}, ${proPlan.name}, Enterprise), SuperAdmin, Spice & Crust (${restaurant.slug}), 6 Staff, 8 Tables, 4 Categories, 15 Menu Items.`);
 }

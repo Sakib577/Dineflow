@@ -37,6 +37,7 @@ class WaiterMenuItemEntity {
   final String categoryId;
   final String name;
   final String? description;
+  final String? imageUrl;
   final double price;
   final bool isVeg;
   final bool isAvailable;
@@ -49,6 +50,7 @@ class WaiterMenuItemEntity {
     required this.categoryId,
     required this.name,
     this.description,
+    this.imageUrl,
     required this.price,
     required this.isVeg,
     required this.isAvailable,
@@ -63,6 +65,7 @@ class WaiterMenuItemEntity {
       categoryId: categoryId,
       name: name,
       description: description,
+      imageUrl: imageUrl,
       price: price,
       isVeg: isVeg,
       isAvailable: isAvailable ?? this.isAvailable,

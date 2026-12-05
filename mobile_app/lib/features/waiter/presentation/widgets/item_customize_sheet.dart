@@ -75,6 +75,22 @@ class _ItemCustomizeSheetState extends State<ItemCustomizeSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (widget.item.imageUrl != null &&
+                  widget.item.imageUrl!.isNotEmpty) ...[
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: SizedBox(
+                    height: 160,
+                    width: double.infinity,
+                    child: Image.network(
+                      widget.item.imageUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+              ],
               Text(
                 widget.item.name,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(

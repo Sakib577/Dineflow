@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Trash2, UtensilsCrossed } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { ModalDialog } from '@/components/ui/ModalDialog';
 import { ResponsiveTable } from '@/components/ui/ResponsiveTable';
@@ -41,6 +41,7 @@ export default function DashboardMenuPage() {
     categoryId: '',
     name: '',
     description: '',
+    imageUrl: '',
     price: '',
     costPrice: '0',
     prepTimeMins: '15',
@@ -115,6 +116,7 @@ export default function DashboardMenuPage() {
       categoryId: categories[0]?.id || '',
       name: '',
       description: '',
+      imageUrl: '',
       price: '',
       costPrice: '0',
       prepTimeMins: '15',
@@ -132,6 +134,7 @@ export default function DashboardMenuPage() {
       categoryId: item.categoryId,
       name: item.name,
       description: item.description || '',
+      imageUrl: item.imageUrl || '',
       price: String(item.price),
       costPrice: String(item.costPrice),
       prepTimeMins: String(item.prepTimeMins),
@@ -151,6 +154,7 @@ export default function DashboardMenuPage() {
         categoryId: form.categoryId,
         name: form.name.trim(),
         description: form.description.trim() || undefined,
+        imageUrl: form.imageUrl.trim() || undefined,
         price: Number(form.price),
         costPrice: Number(form.costPrice) || 0,
         prepTimeMins: Number(form.prepTimeMins) || 15,
@@ -301,11 +305,30 @@ export default function DashboardMenuPage() {
           {items.map((item) => (
             <tr key={item.id}>
               <td data-label="Dish">
-                <p className="font-semibold">{item.name}</p>
-                <p className="text-xs text-muted">
-                  {item.variants?.length || 0} variants ·{' '}
-                  {item.addons?.length || 0} addons
-                </p>
+                <div className="flex items-center gap-3">
+                  <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-hairline bg-surface">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={item.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-muted/50">
+                        <UtensilsCrossed className="h-4 w-4" />
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <p className="font-semibold">{item.name}</p>
+                    <p className="text-xs text-muted">
+                      {item.variants?.length || 0} variants ·{' '}
+                      {item.addons?.length || 0} addons
+                    </p>
+                  </div>
+                </div>
               </td>
               <td data-label="Category" className="text-muted">
                 {item.category?.name || '—'}
@@ -456,6 +479,31 @@ export default function DashboardMenuPage() {
               }
               className="df-input"
             />
+          </div>
+
+          <div className="flex items-end gap-3">
+            <div className="flex-1">
+              <label htmlFor="m-img" className="mb-1 block text-xs font-medium">
+                Dish Image URL (Optional)
+              </label>
+              <input
+                id="m-img"
+                type="url"
+                value={form.imageUrl}
+                onChange={(e) =>
+                  setForm({ ...form, imageUrl: e.target.value })
+                }
+                placeholder="https://images.unsplash.com/..."
+                className="df-input"
+              />
+            </div>
+            {form.imageUrl.trim() ? (
+              <img
+                src={form.imageUrl.trim()}
+                alt="Dish preview"
+                className="h-11 w-11 shrink-0 rounded-lg border border-hairline bg-surface object-cover"
+              />
+            ) : null}
           </div>
 
           <div className="grid grid-cols-3 gap-3">
