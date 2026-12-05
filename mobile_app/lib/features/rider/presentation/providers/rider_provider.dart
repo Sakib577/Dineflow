@@ -69,6 +69,8 @@ class RiderNotifier extends StateNotifier<RiderState> {
   final ClaimDeliveryUseCase _claimDelivery;
   final VerifyDeliveryOtpUseCase _verifyOtp;
   final RiderRepository _repo;
+  final String _userId;
+  final String _role;
   final List<StreamSubscription<dynamic>> _subs = [];
 
   RiderNotifier({
@@ -76,14 +78,29 @@ class RiderNotifier extends StateNotifier<RiderState> {
     required ClaimDeliveryUseCase claimDelivery,
     required VerifyDeliveryOtpUseCase verifyOtp,
     required RiderRepository repo,
+    required String userId,
+    required String role,
   })  : _loadDeliveries = loadDeliveries,
         _claimDelivery = claimDelivery,
         _verifyOtp = verifyOtp,
         _repo = repo,
+        _userId = userId,
+        _role = role,
         super(const RiderState()) {
     _listenRealtime();
     load();
   }
+
+  List<RiderDeliveryEntity> get myAssignedOutForDelivery =>
+      state.myAssignedOrders(_userId, _role);
+
+  List<RiderDeliveryEntity> get readyToClaimDeliveries =>
+      state.claimableReadyOrders;
+
+  List<RiderDeliveryEntity> get myCompletedToday =>
+      state.myCompletedToday(_userId, _role);
+
+  double get todayCashCollected => state.todayCashCollected(_userId, _role);
 
   void _listenRealtime() {
     _subs.add(
@@ -144,9 +161,10 @@ class RiderNotifier extends StateNotifier<RiderState> {
     }
   }
 
-  Future<void> claimOrder(String orderId, String riderId) async {
+  Future<void> claimOrder(String orderId) async {
+    if (_userId.isEmpty) return;
     try {
-      final updated = await _claimDelivery(orderId, riderId);
+      final updated = await _claimDelivery(orderId, _userId);
       state = state.copyWith(
         activeDeliveries: state.activeDeliveries
             .map((o) => o.id == orderId ? updated : o)
@@ -183,12 +201,14 @@ final riderRepositoryProvider = Provider<RiderRepository>((ref) {
 });
 
 final riderProvider = StateNotifierProvider<RiderNotifier, RiderState>((ref) {
-  ref.watch(authProvider.select((s) => s.session?.user.id));
+  final session = ref.watch(authProvider).session;
   final repo = ref.watch(riderRepositoryProvider);
   return RiderNotifier(
     loadDeliveries: LoadRiderDeliveriesUseCase(repo),
     claimDelivery: ClaimDeliveryUseCase(repo),
     verifyOtp: VerifyDeliveryOtpUseCase(repo),
     repo: repo,
+    userId: session?.user.id ?? '',
+    role: session?.user.role ?? '',
   );
 });

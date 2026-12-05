@@ -43,4 +43,6 @@ class RiderDeliveryEntity {
 
   bool get isCodUnpaid =>
       paymentMethod == 'CASH' && paymentStatus != 'PAID';
+
+  double get codAmountToCollect => isCodUnpaid ? totalAmount : 0;
 }
