@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  --bg-canvas-light: #FAF9F6;
+  --bg-canvas-dark: #0E0F12;
+  --bg-surface-light: #F4F3EF;
+  --bg-surface-dark: #16181D;
+  --bg-card-light: #FDFCFA;
+  --bg-card-dark: #1C1F26;
+
+  --text-primary-light: #1A1916;
+  --text-primary-dark: #F5F4F0;
+  --text-secondary-light: #625F57;
+  --text-secondary-dark: #A09D94;
+
+  --border-hairline-light: rgba(26, 25, 22, 0.11);
+  --border-hairline-dark: rgba(245, 244, 240, 0.12);
+
+  --accent-light: #D97706;
+  --accent-dark: #F59E0B;
+  --accent-ink-light: #FAF9F6;
+  --accent-ink-dark: #12100C;
+  --accent-soft-light: rgba(217, 119, 6, 0.12);
+  --accent-soft-dark: rgba(245, 158, 11, 0.14);
+
+  --danger-light: #C8372D;
+  --danger-dark: #F06A5F;
+  --success-light: #1A7F4B;
+  --success-dark: #38B874;
+
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-card: var(--bg-card-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --border-hairline: var(--border-hairline-light);
+  --accent: var(--accent-light);
+  --accent-ink: var(--accent-ink-light);
+  --accent-soft: var(--accent-soft-light);
+  --danger: var(--danger-light);
+  --success: var(--success-light);
+
+  accent-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-card: var(--bg-card-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --accent: var(--accent-dark);
+    --accent-ink: var(--accent-ink-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --danger: var(--danger-dark);
+    --success: var(--success-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> top-layer rules per Modern Web Guidance */
+dialog.df-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  max-width: min(92vw, 38rem);
+  width: 100%;
+  max-height: min(88vh, 48rem);
+  overflow: hidden;
+  box-shadow: 0 24px 48px -12px rgba(10, 10, 8, 0.28);
+}
+
+dialog.df-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.df-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.df-dialog::backdrop {
+  background-color: rgba(14, 15, 18, 0.56);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive container-query table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  background-color: var(--bg-card);
+}
+
+.df-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.df-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--bg-surface);
+}
+
+.df-table th {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.df-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.df-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.df-table tbody tr:hover {
+  background-color: var(--bg-surface);
+}
+
+@container (width < 600px) {
+  .df-table,
+  .df-table thead,
+  .df-table tbody,
+  .df-table tr,
+  .df-table th,
+  .df-table td {
+    display: block;
+  }
+
+  .df-table thead {
+    display: none;
+  }
+
+  .df-table tbody tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .df-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .df-table td {
+    padding: 0.3rem 0;
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .df-table td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}
+
+/* Input validation after interaction */
+.df-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.df-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+:is(.df-input:user-invalid, .df-input.user-invalid-fallback) {
+  border-color: var(--danger);
+}
+
+.df-field .df-error-msg {
+  display: none;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--danger);
+}
+
+.df-field:has(:is(input, select, textarea):user-invalid) .df-error-msg {
+  display: block;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

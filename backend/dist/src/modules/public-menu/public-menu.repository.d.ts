@@ -4,6 +4,17 @@ import { ComputedOrderLine } from '../../common/utils/order-calculator.util';
 export declare class PublicMenuRepository {
     private readonly prisma;
     constructor(prisma: PrismaService);
+    findAllPlans(): import(".prisma/client").Prisma.PrismaPromise<{
+        id: string;
+        tier: import(".prisma/client").$Enums.SubscriptionTier;
+        name: string;
+        monthlyPrice: import("@prisma/client/runtime/library").Decimal;
+        maxTables: number;
+        maxStaff: number;
+        commissionRate: import("@prisma/client/runtime/library").Decimal;
+        features: import("@prisma/client/runtime/library").JsonValue;
+        createdAt: Date;
+    }[]>;
     findRestaurantBySlug(slug: string): import(".prisma/client").Prisma.Prisma__RestaurantClient<({
         plan: {
             id: string;

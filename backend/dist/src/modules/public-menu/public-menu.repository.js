@@ -18,6 +18,11 @@ let PublicMenuRepository = class PublicMenuRepository {
     constructor(prisma) {
         this.prisma = prisma;
     }
+    findAllPlans() {
+        return this.prisma.subscriptionPlan.findMany({
+            orderBy: { monthlyPrice: 'asc' },
+        });
+    }
     findRestaurantBySlug(slug) {
         return this.prisma.restaurant.findUnique({
             where: { slug },

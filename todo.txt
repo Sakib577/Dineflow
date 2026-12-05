@@ -11,7 +11,7 @@
 - [✓] Implement `AuthModule` (Controller -> Service -> Repository)
 - [✓] Implement `AdminModule` (Controller -> Service -> Repository)
 - [✓] Implement `TenantModule` (Controller -> Service -> Repository)
-- [✓] Implement `PublicMenuModule` (Controller -> Service -> Repository)
+- [✓] Implement `PublicMenuModule` (Controller -> Service -> Repository, incl. `GET /api/public/plans`)
 - [✓] Implement `OperationsModule` (Controller -> Service -> Repository)
 - [✓] Implement `PaymentsModule` (Controller -> Service -> Repository)
 - [✓] Implement `RealtimeModule` (`EventsGateway` on `/realtime`)
@@ -19,27 +19,27 @@
 - [✓] Verify `npx prisma generate` and `npm run build` pass with 0 errors
 
 ## PHASE 2: Next.js Web Platform (`web/`)
-- [✗] Scaffold Next.js App Router + TypeScript + Tailwind CSS
-- [✗] Build Landing & SaaS Pricing Page (`/`)
-- [✗] Build Auth Pages (`/login`, `/register`)
-- [✗] Build Public Customer QR Menu & Ordering (`/[slug]/menu`)
-- [✗] Build Live Customer Order Tracker (`/[slug]/order/[orderId]`)
-- [✗] Build Owner Dashboard (`/dashboard`, `/menu`, `/tables`, `/staff`, `/finance`, `/subscription`)
-- [✗] Build Super Admin SaaS Portal (`/admin`)
-- [✗] Verify `npm run build` passes with 0 errors
+- [✓] Scaffold Next.js App Router + TypeScript + Tailwind CSS
+- [✓] Build Landing & SaaS Pricing Page (`/`)
+- [✓] Build Auth Pages (`/login`, `/register`)
+- [✓] Build Public Customer QR Menu & Ordering (`/[slug]/menu`)
+- [✓] Build Live Customer Order Tracker (`/[slug]/order/[orderId]`)
+- [✓] Build Owner Dashboard (`/dashboard`, `/menu`, `/tables`, `/staff`, `/finance`, `/subscription`)
+- [✓] Build Super Admin SaaS Portal (`/admin`)
+- [✓] Verify `npm run build` passes with 0 errors
 
 ## PHASE 3: Flutter Desktop App (`desktop_app/`)
-- [✗] Scaffold Flutter Desktop project with Feature-First Layered Architecture
-- [✗] Implement Core (`constants`, `DioClient`, `SocketService`, `HiveOfflineQueueService`, `ThermalReceiptPdfService`)
-- [✗] Implement Auth feature (`Presentation -> Domain -> Data`)
-- [✗] Implement 3-Pane POS Terminal (`Presentation -> Domain -> Data`)
-- [✗] Implement Real-Time KDS Board with live prep timers (`Presentation -> Domain -> Data`)
-- [✗] Verify `flutter analyze` passes
+- [✓] Scaffold Flutter Desktop project with Feature-First Layered Architecture
+- [✓] Implement Core (`constants`, `DioClient`, `SocketService`, `HiveOfflineQueueService`, `ThermalReceiptPdfService`)
+- [✓] Implement Auth feature (`Presentation -> Domain -> Data`)
+- [✓] Implement 3-Pane POS Terminal (`Presentation -> Domain -> Data`)
+- [✓] Implement Real-Time KDS Board with live prep timers (`Presentation -> Domain -> Data`)
+- [✓] Verify `flutter analyze` passes
 
 ## PHASE 4: Flutter Mobile App (`mobile_app/`)
-- [✗] Scaffold Flutter Mobile project with Feature-First Layered Architecture
-- [✗] Implement Core (`constants`, `DioClient`, `SocketService`)
-- [✗] Implement Auth & Role-Based Routing (`Presentation -> Domain -> Data`)
-- [✗] Implement Waiter Workspace (Floor & Tables, Quick Order Menu, Ready-to-Serve Alerts)
-- [✗] Implement Delivery Rider Workspace (Active Deliveries, Maps/Tel launcher, OTP Verification Modal)
-- [✗] Verify `flutter analyze` passes
+- [✓] Scaffold Flutter Mobile project with Feature-First Layered Architecture
+- [✓] Implement Core (`constants`, `DioClient`, `SocketService`)
+- [✓] Implement Auth & Role-Based Routing (`Presentation -> Domain -> Data`)
+- [✓] Implement Waiter Workspace (Floor & Tables, Quick Order Menu, Ready-to-Serve Alerts)
+- [✓] Implement Delivery Rider Workspace (Active Deliveries, Maps/Tel launcher, OTP Verification Modal)
+- [✓] Verify `flutter analyze` passes

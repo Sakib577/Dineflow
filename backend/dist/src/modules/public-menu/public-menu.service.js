@@ -22,6 +22,9 @@ let PublicMenuService = class PublicMenuService {
         this.publicRepo = publicRepo;
         this.eventsGateway = eventsGateway;
     }
+    listPlans() {
+        return this.publicRepo.findAllPlans();
+    }
     async getPublicMenu(slug, tableToken) {
         const restaurant = await this.publicRepo.findRestaurantBySlug(slug);
         if (!restaurant || !restaurant.isActive) {

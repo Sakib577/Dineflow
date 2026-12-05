@@ -16,6 +16,10 @@ export class PublicMenuService {
     private readonly eventsGateway: EventsGateway,
   ) {}
 
+  listPlans() {
+    return this.publicRepo.findAllPlans();
+  }
+
   async getPublicMenu(slug: string, tableToken?: string) {
     const restaurant = await this.publicRepo.findRestaurantBySlug(slug);
     if (!restaurant || !restaurant.isActive) {

@@ -8,6 +8,11 @@ import { PublicMenuService } from './public-menu.service';
 export class PublicMenuController {
   constructor(private readonly publicMenuService: PublicMenuService) {}
 
+  @Get('plans')
+  listPlans() {
+    return this.publicMenuService.listPlans();
+  }
+
   @Get('restaurants/:slug/menu')
   getMenu(
     @Param('slug') slug: string,

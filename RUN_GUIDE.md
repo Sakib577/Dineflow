@@ -1,45 +1,27 @@
-# DineFlow SaaS — How to Run Guide
+# DineFlow — How to Run Guide
 
-This document explains how to run each component of **DineFlow SaaS** locally.
+This document explains how to run every component of **DineFlow** locally.
 
 ---
 
 ## 0. Prerequisites
 - **Node.js** (v20+ recommended; verified with v26.13.1)
-- **PostgreSQL** (running locally on port `5432`, or update `DATABASE_URL` in `backend/.env`)
-- **Flutter SDK** (for Phase 3 Desktop & Phase 4 Mobile)
+- **PostgreSQL** (Neon cloud PostgreSQL or local instance)
+- **Flutter SDK** (verified with 3.47.7)
 
 ---
 
 ## 1. Backend API & Real-Time Engine (`backend/`) — [READY]
 
-1. **Navigate to the backend folder:**
-   ```bash
-   cd backend
-   ```
-
-2. **Check `.env` configuration:**
-   Ensure `DATABASE_URL` in `backend/.env` points to your running PostgreSQL instance:
-   ```env
-   DATABASE_URL="postgresql://postgres:postgres@localhost:5432/dineflow?schema=public"
-   ```
-
-3. **Run database migrations & seed demo data:**
-   ```bash
-   npx prisma migrate dev --name init
-   npx prisma db seed
-   ```
-
-4. **Start the backend server (development mode):**
-   ```bash
-   npm run start:dev
-   ```
-   *(Or production build & start: `npm run build && npm run start:prod`)*
-
-5. **Verify:**
-   - **API Base URL:** `http://localhost:4000/api`
-   - **Swagger Docs:** `http://localhost:4000/api/docs`
-   - **Socket.io Namespace:** `http://localhost:4000/realtime`
+```bash
+cd backend
+npx prisma migrate dev --name init   # first time only
+npx prisma db seed                   # first time only
+npm run start:dev
+```
+- **API Base URL:** `http://localhost:4000/api`
+- **Swagger Docs:** `http://localhost:4000/api/docs`
+- **Socket.io Namespace:** `http://localhost:4000/realtime`
 
 ### Seeded Demo Credentials
 - **Super Admin:** `admin@dineflow.com` / `Admin@123`
@@ -53,31 +35,40 @@ This document explains how to run each component of **DineFlow SaaS** locally.
 
 ---
 
-## 2. Web Platform (`web/`) — [Phase 2: Not Built Yet]
-Once Phase 2 is completed:
+## 2. Web Platform (`web/`) — [READY]
+
 ```bash
 cd web
-npm install
 npm run dev
 ```
-- **URL:** `http://localhost:3000`
+- **Landing & Pricing:** `http://localhost:3000`
+- **Public QR Menu Demo:** `http://localhost:3000/spice-crust/menu`
+- **Owner Dashboard:** `http://localhost:3000/dashboard`
+- **Super Admin Portal:** `http://localhost:3000/admin`
 
 ---
 
-## 3. Desktop POS & KDS (`desktop_app/`) — [Phase 3: Not Built Yet]
-Once Phase 3 is completed:
+## 3. Desktop POS & KDS (`desktop_app/`) — [READY]
+
 ```bash
 cd desktop_app
 flutter pub get
 flutter run -d linux   # or -d windows
 ```
+- Log in as `cashier@spicecrust.com` (POS), `chef@spicecrust.com` (KDS), or `owner@spicecrust.com` (POS + KDS switcher) with password `Demo@123`.
 
 ---
 
-## 4. Mobile Waiter & Rider App (`mobile_app/`) — [Phase 4: Not Built Yet]
-Once Phase 4 is completed:
+## 4. Mobile Waiter & Rider App (`mobile_app/`) — [READY]
+
 ```bash
 cd mobile_app
 flutter pub get
 flutter run
 ```
+- On Android Emulator, it connects automatically to `http://10.0.2.2:4000/api`.
+- On a physical phone over Wi-Fi, pass your PC's LAN IP:
+  ```bash
+  flutter run --dart-define=API_BASE_URL=http://<YOUR_PC_IP>:4000/api --dart-define=SOCKET_URL=http://<YOUR_PC_IP>:4000/realtime
+  ```
+- Log in as `waiter@spicecrust.com` or `rider@spicecrust.com` with password `Demo@123`.

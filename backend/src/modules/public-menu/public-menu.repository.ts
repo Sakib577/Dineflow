@@ -7,6 +7,12 @@ import { ComputedOrderLine } from '../../common/utils/order-calculator.util';
 export class PublicMenuRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  findAllPlans() {
+    return this.prisma.subscriptionPlan.findMany({
+      orderBy: { monthlyPrice: 'asc' },
+    });
+  }
+
   findRestaurantBySlug(slug: string) {
     return this.prisma.restaurant.findUnique({
       where: { slug },

@@ -1,8 +1,8 @@
 ================================================================================
 DINEFLOW SAAS — AI HANDOFF & MASTER ARCHITECTURAL REFERENCE
 ================================================================================
-Last Updated: 2026-12-05T22:25:00+06:00
-Current Phase: PHASE 1 COMPLETE -> READY FOR PHASE 2 (Next.js Web Platform)
+Last Updated: 2026-12-06T01:36:00+06:00
+Current Phase: ALL 4 PHASES COMPLETE (Backend + Web + Desktop + Mobile)
 Workspace Root: /home/sakib577/Documents/Projects/Dineflow
 
 --------------------------------------------------------------------------------
@@ -16,12 +16,13 @@ Workspace Root: /home/sakib577/Documents/Projects/Dineflow
    - Flutter Apps (Desktop & Mobile): Feature-First Clean Layered Architecture:
      Presentation -> Domain -> Data. Presentation widgets NEVER make direct HTTP/Dio or Socket calls.
 4. ANTI-AI UI/UX MANIFESTO (Always-On Rule):
-   - Tinted neutrals (`#FAF9F6`, `#F4F3EF` or `#0B0D10`, `#12151A`), 60-30-10 color rule, crisp 1px borders, tabular-nums for metrics/prices.
-   - Warm amber/orange (`#F59E0B`) primary accent for DineFlow.
+   - Tinted neutrals (`#FAF9F6`, `#F4F3EF` or `#0E0F12`, `#16181D`), 60-30-10 color rule, crisp 1px borders, tabular-nums for metrics/prices.
+   - Warm amber/orange (`#D97706` / `#F59E0B`) primary accent for DineFlow.
    - NO purple/indigo-to-pink gradients, NO neon-blue glows, NO pure `#000`/`#FFF`, NO floating sparkles, NO AI buzzwords.
    - Complete state architecture (Empty, Loading skeletons, Error recovery) on every view.
 5. ZERO PLACEHOLDERS: Every file, repository, service, DTO, controller, page, and screen must be complete, compilable, production-ready code.
-6. MODERN WEB GUIDANCE SKILL: Installed at `.agents/skills/modern-web-guidance/`. MUST be queried (`npx -y modern-web-guidance@latest search ...` & `retrieve ...`) before implementing HTML/CSS/clientside UI in Phase 2 (`web/`).
+6. MODERN WEB GUIDANCE SKILL: Installed at `.agents/skills/modern-web-guidance/`. Applied across `web/`.
+7. BRANDING RULE: Product brand name across Web, Desktop, and Mobile UI is strictly `DineFlow` (do NOT use `DineFlow OS`).
 
 --------------------------------------------------------------------------------
 2. PROJECT DIRECTORY TREE & ARCHITECTURAL BOUNDARIES
@@ -30,61 +31,35 @@ Dineflow/
 ├── ai_handoff.txt          # Master handoff & architecture contract
 ├── todo.txt                # Granular [✓]/[✗] checklist across all 4 phases
 ├── report.md               # Implemented features & verification summary
-├── backend/                # NestJS + TypeScript + PostgreSQL + Prisma + Socket.io [PHASE 1 DONE]
-│   ├── prisma/
-│   │   ├── schema.prisma
-│   │   └── seed.ts
-│   └── src/
-│       ├── common/
-│       │   ├── decorators/ (current-user, current-tenant, roles)
-│       │   ├── filters/    (AllExceptionsFilter)
-│       │   ├── guards/     (JwtAuthGuard, RolesGuard, TenantGuard, SubscriptionGuard)
-│       │   ├── interceptors/ (LoggingInterceptor, TransformInterceptor)
-│       │   └── utils/      (order-calculator.util.ts)
-│       ├── prisma/         (PrismaModule, PrismaService)
-│       ├── modules/
-│       │   ├── auth/       (controller, service, repository, dto, jwt.strategy)
-│       │   ├── admin/      (controller, service, repository, dto)
-│       │   ├── tenant/     (controller, service, repository, dto)
-│       │   ├── public-menu/(controller, service, repository, dto)
-│       │   ├── operations/ (controller, service, repository, dto)
-│       │   ├── payments/   (controller, service, repository, dto)
-│       │   └── realtime/   (EventsGateway on /realtime)
-│       ├── app.module.ts
-│       └── main.ts
-├── web/                    # Next.js App Router + TypeScript + Tailwind + Recharts [PHASE 2 NEXT]
-├── desktop_app/            # Flutter Desktop (Windows/Linux) POS & KDS [PHASE 3]
-└── mobile_app/             # Flutter Mobile (Android/iOS) Waiter & Rider [PHASE 4]
+├── RUN_GUIDE.md            # Step-by-step run guide
+├── backend/                # NestJS + TypeScript + PostgreSQL (Neon) + Prisma + Socket.io [DONE]
+├── web/                    # Next.js 15 App Router + TypeScript + Tailwind + Recharts [DONE]
+├── desktop_app/            # Flutter Desktop (Windows/Linux) POS & KDS [DONE]
+└── mobile_app/             # Flutter Mobile (Android/iOS) Waiter & Rider [DONE]
+    └── lib/
+        ├── core/           (constants, network/dio_client.dart, realtime/socket_service.dart)
+        ├── features/
+        │   ├── auth/       (presentation -> domain -> data)
+        │   ├── waiter/     (presentation -> domain -> data)
+        │   └── rider/      (presentation -> domain -> data)
+        └── main.dart
 
 --------------------------------------------------------------------------------
-3. ENVIRONMENT VARIABLES (.env.example)
+3. ENVIRONMENT VARIABLES & RUN DEFAULTS
 --------------------------------------------------------------------------------
-Backend (`backend/.env.example` & `backend/.env` created):
-  PORT=4000
-  DATABASE_URL="postgresql://postgres:postgres@localhost:5432/dineflow?schema=public"
-  JWT_SECRET="dineflow-super-secret-jwt-key-change-in-production"
-  JWT_EXPIRES_IN="1d"
-  JWT_REFRESH_SECRET="dineflow-super-secret-refresh-key-change-in-production"
-  JWT_REFRESH_EXPIRES_IN="7d"
-  FRONTEND_URL="http://localhost:3000"
-  SSLCOMMERZ_STORE_ID=""
-  SSLCOMMERZ_STORE_PASSWD=""
-  SSLCOMMERZ_SANDBOX="true"
-  STRIPE_SECRET_KEY=""
-  STRIPE_WEBHOOK_SECRET=""
-
-Web (`web/.env.example`):
-  NEXT_PUBLIC_API_URL="http://localhost:4000/api"
-  NEXT_PUBLIC_SOCKET_URL="http://localhost:4000/realtime"
+Backend (`backend/.env`):
+  PORT=4000, DATABASE_URL (Neon PostgreSQL), JWT_SECRET, JWT_REFRESH_SECRET, FRONTEND_URL="http://localhost:3000"
+Web (`web/.env.local`):
+  NEXT_PUBLIC_API_URL=http://localhost:4000/api, NEXT_PUBLIC_SOCKET_URL=http://localhost:4000/realtime
+Desktop (`desktop_app/`):
+  Default API_BASE_URL=http://localhost:4000/api, SOCKET_URL=http://localhost:4000/realtime
+Mobile (`mobile_app/`):
+  Default API_BASE_URL=http://10.0.2.2:4000/api, SOCKET_URL=http://10.0.2.2:4000/realtime
+  (On physical phone via LAN: `--dart-define=API_BASE_URL=http://<PC_LAN_IP>:4000/api --dart-define=SOCKET_URL=http://<PC_LAN_IP>:4000/realtime`)
 
 --------------------------------------------------------------------------------
-4. DATABASE SCHEMA SUMMARY & SEED CREDENTIALS
+4. SEED CREDENTIALS
 --------------------------------------------------------------------------------
-PostgreSQL + Prisma (`backend/prisma/schema.prisma`):
-- Models: SubscriptionPlan, Restaurant, User, Table, Category, MenuItem, Order, OrderItem, PaymentTransaction, Expense, DailyClosingReport.
-- Note: `PaymentStatus` enum is `UNPAID | PAID | FAILED | REFUNDED` (`PaymentTransaction.status` defaults to `UNPAID`, transitions to `PAID` on settlement/webhook).
-
-Seed Credentials (`backend/prisma/seed.ts`):
 - Super Admin: admin@dineflow.com / Admin@123
 - Demo Restaurant: "Spice & Crust" (slug: spice-crust, PRO plan, ACTIVE 365 days)
 - Owner: owner@spicecrust.com / Demo@123
@@ -95,30 +70,10 @@ Seed Credentials (`backend/prisma/seed.ts`):
 - Rider: rider@spicecrust.com / Demo@123
 
 --------------------------------------------------------------------------------
-5. REST API CONTRACT & SOCKET.IO EVENTS
+5. VERIFICATION SUMMARY
 --------------------------------------------------------------------------------
-Base URL: http://localhost:4000/api | Swagger: http://localhost:4000/api/docs
-Envelope:
-  Success: { success: true, data: ..., meta?: ... }
-  Error:   { success: false, statusCode: ..., message: ..., errorCode?: ... }
-
-Routes Implemented:
-- /api/auth: POST /register-restaurant, POST /login, POST /refresh, GET /me
-- /api/admin (SUPER_ADMIN): GET /overview, GET /restaurants, PATCH /restaurants/:id/status, GET /plans, PATCH /plans/:id
-- /api/tenant (OWNER, MANAGER): GET /analytics, CRUD /staff, CRUD /tables, CRUD /categories, CRUD /menu-items (+ PATCH /:id/toggle-availability), GET/POST/DELETE /expenses, POST/GET /daily-closing
-- /api/public (No Auth): GET /restaurants/:slug/menu?tableToken=..., POST /restaurants/:slug/orders, GET /orders/:id/track
-- /api/operations (Staff): GET /tables, GET /menu, GET /riders, GET /orders/active, GET /orders/history, POST /orders/pos, POST /orders/offline-sync, PATCH /orders/:id/status, PATCH /orders/:id/items/:itemId/toggle-prepared, PATCH /orders/:id/assign-rider, POST /orders/:id/verify-delivery, POST /orders/:id/settle-cash, PATCH /tables/:id/status
-- /api/payments: POST /initiate-order-payment, POST /initiate-subscription, POST /webhook/sslcommerz, POST /webhook/stripe
-
-Socket.io (`/realtime` namespace):
-- Auth: `auth: { token: "Bearer <jwt>" }` OR `auth: { publicOrderId: "<uuid>" }`
-- Rooms: `restaurant:${restaurantId}`, `restaurant:${restaurantId}:role:${role}`, `order:${orderId}`
-- Events: `order:new`, `order:updated`, `table:updated`, `menu:availability_changed`
-
---------------------------------------------------------------------------------
-6. BUILD STATUS & NEXT PHASE INSTRUCTIONS
---------------------------------------------------------------------------------
-- Phase 1 Status: Backend implemented and compiled (`npm run build` + `npx prisma generate` verified).
-- Database Note: Run `npx prisma migrate dev --name init && npx prisma db seed` once PostgreSQL is running locally.
-- Next (Phase 2): Scaffold `web/` Next.js App Router + Tailwind CSS + Recharts + Socket.io-client + qrcode.react, and build Landing/Pricing, Auth, Public QR Menu, Live Order Tracker, Owner Dashboard (`/dashboard/*`), and Super Admin Portal (`/admin`).
+- backend/: `npm run build` passed (exit 0)
+- web/: `npm run build` passed across all 13 routes (exit 0)
+- desktop_app/: `flutter analyze` ("No issues found!") & `flutter test` ("All tests passed!") (exit 0)
+- mobile_app/: `flutter analyze` ("No issues found!") & `flutter test` (exit 0)
 ================================================================================

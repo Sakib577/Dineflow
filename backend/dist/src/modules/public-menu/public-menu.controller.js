@@ -22,6 +22,9 @@ let PublicMenuController = class PublicMenuController {
     constructor(publicMenuService) {
         this.publicMenuService = publicMenuService;
     }
+    listPlans() {
+        return this.publicMenuService.listPlans();
+    }
     getMenu(slug, tableToken) {
         return this.publicMenuService.getPublicMenu(slug, tableToken);
     }
@@ -33,6 +36,12 @@ let PublicMenuController = class PublicMenuController {
     }
 };
 exports.PublicMenuController = PublicMenuController;
+__decorate([
+    (0, common_1.Get)('plans'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], PublicMenuController.prototype, "listPlans", null);
 __decorate([
     (0, common_1.Get)('restaurants/:slug/menu'),
     __param(0, (0, common_1.Param)('slug')),

@@ -5,6 +5,17 @@ export declare class PublicMenuService {
     private readonly publicRepo;
     private readonly eventsGateway;
     constructor(publicRepo: PublicMenuRepository, eventsGateway: EventsGateway);
+    listPlans(): import(".prisma/client").Prisma.PrismaPromise<{
+        id: string;
+        tier: import(".prisma/client").$Enums.SubscriptionTier;
+        name: string;
+        monthlyPrice: import("@prisma/client/runtime/library").Decimal;
+        maxTables: number;
+        maxStaff: number;
+        commissionRate: import("@prisma/client/runtime/library").Decimal;
+        features: import("@prisma/client/runtime/library").JsonValue;
+        createdAt: Date;
+    }[]>;
     getPublicMenu(slug: string, tableToken?: string): Promise<{
         restaurant: {
             id: string;
