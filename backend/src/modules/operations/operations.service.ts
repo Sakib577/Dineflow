@@ -297,7 +297,22 @@ export class OperationsService {
       );
     }
 
-    const updated = await this.opsRepo.updateOrderStatus(orderId, nextStatus);
+    let targetStatus = nextStatus;
+    if (
+      nextStatus === OrderStatus.SERVED &&
+      order.paymentStatus === PaymentStatus.PAID
+    ) {
+      targetStatus = OrderStatus.COMPLETED;
+    }
+
+    const updated = await this.opsRepo.updateOrderStatus(orderId, targetStatus);
+    if (targetStatus === OrderStatus.COMPLETED && order.tableId) {
+      const freedTable = await this.opsRepo.updateTableStatus(
+        order.tableId,
+        TableStatus.AVAILABLE,
+      );
+      this.eventsGateway.emitTableUpdated(restaurantId, freedTable);
+    }
     this.eventsGateway.emitOrderUpdated(restaurantId, updated.id, updated);
     return updated;
   }

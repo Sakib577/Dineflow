@@ -221,7 +221,16 @@ let OperationsService = class OperationsService {
         if (!allowed.includes(nextStatus)) {
             throw new common_1.BadRequestException(`Invalid status transition from ${order.status} to ${nextStatus}`);
         }
-        const updated = await this.opsRepo.updateOrderStatus(orderId, nextStatus);
+        let targetStatus = nextStatus;
+        if (nextStatus === client_1.OrderStatus.SERVED &&
+            order.paymentStatus === client_1.PaymentStatus.PAID) {
+            targetStatus = client_1.OrderStatus.COMPLETED;
+        }
+        const updated = await this.opsRepo.updateOrderStatus(orderId, targetStatus);
+        if (targetStatus === client_1.OrderStatus.COMPLETED && order.tableId) {
+            const freedTable = await this.opsRepo.updateTableStatus(order.tableId, client_1.TableStatus.AVAILABLE);
+            this.eventsGateway.emitTableUpdated(restaurantId, freedTable);
+        }
         this.eventsGateway.emitOrderUpdated(restaurantId, updated.id, updated);
         return updated;
     }
