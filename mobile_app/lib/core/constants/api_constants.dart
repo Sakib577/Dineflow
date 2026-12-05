@@ -1,12 +1,12 @@
 class ApiConstants {
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:4000/api',
+    defaultValue: 'http://192.168.110.154:4000/api',
   );
 
   static const String socketUrl = String.fromEnvironment(
     'SOCKET_URL',
-    defaultValue: 'http://10.0.2.2:4000/realtime',
+    defaultValue: 'http://192.168.110.154:4000/realtime',
   );
 
   static const String eventOrderNew = 'order:new';
